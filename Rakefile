@@ -81,7 +81,7 @@ namespace :lint do
         end
 
         # Find images in Markdown
-        md = File.read(md_path)
+        md = File.read(md_path, encoding: "UTF-8")
         html = renderer.render(md)
         doc = Nokogiri::HTML(html)
         used_images = doc.css("img").map { |i| i["src"] }
