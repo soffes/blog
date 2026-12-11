@@ -36,3 +36,29 @@ It’s fairly common that I have a typo in a post. To quickly edit the most rece
     $ rake recent
 
 Easy as that.
+
+
+### Adding Photos to a Post
+
+Lay the post out in the photo row editor (`rake tools` in the site repo),
+pointing it at a folder of full-size exports. Paste the markup it gives you into
+the post, then pull across only the photos the post actually ended up using:
+
+    $ rake "import[2025-12-31-2025, ~/Desktop/exports]"
+
+Images are resized so the longest edge is 2048px, preserving HDR gain maps. It
+reads the post to decide what to copy, including the front matter cover image,
+so photos you cut while editing are left behind. Re-running it only copies
+what's missing.
+
+
+### Publishing Images
+
+The site's `srcset` points at pre-generated sizes on the CDN. To build them and
+upload:
+
+    $ S3_BUCKET=<bucket> rake publish
+
+That generates any missing `NAME-1024.jpg`, `-512` and `-256` into
+`tmp/thumbnails` and syncs them to S3. Set `DRY_RUN=1` to see what would be
+uploaded, or `POST=<slug>` on `rake thumbnails` to work on one post.
